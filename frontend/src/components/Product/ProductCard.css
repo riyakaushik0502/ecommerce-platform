@@ -1,0 +1,197 @@
+.product-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    transition:.35s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.product-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.discount-badge{
+
+    position:absolute;
+
+    left:15px;
+    top:15px;
+
+    background:#ef4444;
+
+    color:white;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    z-index:5;
+}
+
+.wishlist{
+
+    position:absolute;
+
+    top:15px;
+    right:15px;
+
+    width:40px;
+    height:40px;
+
+    background:white;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:red;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.image-container{
+
+    height:250px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+.image-container img{
+
+    width:220px;
+
+    transition:.4s;
+}
+
+.product-card:hover img{
+
+    transform:scale(1.1);
+}
+
+.product-info{
+
+    padding:20px;
+}
+
+.rating{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    color:#f59e0b;
+}
+
+.rating span{
+
+    color:#666;
+}
+
+.product-info h3{
+
+    margin:12px 0;
+}
+
+.description{
+
+    color:#666;
+
+    height:45px;
+
+    overflow:hidden;
+}
+
+.price{
+
+    margin:18px 0;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.new-price{
+
+    color:#2563eb;
+
+    font-size:22px;
+
+    font-weight:bold;
+}
+
+.old-price{
+
+    text-decoration:line-through;
+
+    color:gray;
+}
+
+.delivery{
+
+    color:green;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+}
+
+.product-info button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:.3s;
+}
+
+.product-info button:hover{
+
+    background:#1d4ed8;
+}
