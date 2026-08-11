@@ -1,9 +1,6 @@
 # macOS
 .DS_Store
 
-# IntelliJ
-.idea/
-*.iml
 
 # React
 frontend/node_modules/

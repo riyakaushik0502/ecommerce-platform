@@ -35,12 +35,10 @@ public class UserController {
     @PostMapping("/login")
     public LoginResponse login(@RequestBody LoginRequest request) {
 
-        String token = service.login(
+        return service.login(
                 request.getEmail(),
                 request.getPassword()
         );
-
-        return new LoginResponse(token);
     }
 
     // Get All Users

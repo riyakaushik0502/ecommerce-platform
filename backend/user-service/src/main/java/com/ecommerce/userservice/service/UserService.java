@@ -4,6 +4,7 @@ import com.ecommerce.userservice.entity.User;
 import com.ecommerce.userservice.repository.UserRepository;
 import com.ecommerce.userservice.security.JwtUtil;
 import org.springframework.stereotype.Service;
+import com.ecommerce.userservice.dto.LoginResponse;
 
 import java.util.List;
 
@@ -30,7 +31,8 @@ public class UserService {
     }
 
     // Login
-    public String login(String email, String password) {
+// Login
+    public LoginResponse login(String email, String password) {
 
         User user = repository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -39,9 +41,16 @@ public class UserService {
             throw new RuntimeException("Invalid Password");
         }
 
-        return jwtUtil.generateToken(user.getEmail());
-    }
+        String token = jwtUtil.generateToken(user.getEmail());
 
+        return new LoginResponse(
+                token,
+                user.getId(),
+                user.getFirstName(),
+                user.getEmail(),
+                user.getRole()
+        );
+    }
     // Get All Users
     public List<User> getAllUsers() {
         return repository.findAll();

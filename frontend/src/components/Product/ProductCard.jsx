@@ -1,68 +1,73 @@
 import "./ProductCard.css";
-import { FaHeart, FaStar, FaShoppingCart } from "react-icons/fa";
 
 function ProductCard({ product }) {
+
+  if (!product) {
+    return null;
+  }
+
   return (
     <div className="product-card">
 
-      <div className="discount-badge">
-        20% OFF
-      </div>
+      {/* Image */}
 
-      <div className="wishlist">
-        <FaHeart />
-      </div>
+      <div className="product-image-container">
 
-      <div className="image-container">
-        <img
-          src={product.imageUrl}
-          alt={product.name}
-        />
-      </div>
+        {product.imageUrl ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="product-image"
+          />
+        ) : (
+          <div className="product-placeholder">
+            🛍️
+          </div>
+        )}
 
-      <div className="product-info">
-
-        <div className="rating">
-          <FaStar />
-          <FaStar />
-          <FaStar />
-          <FaStar />
-          <FaStar />
-
-          <span>(4.8)</span>
-        </div>
-
-        <h3>{product.name}</h3>
-
-        <p className="description">
-          {product.description}
-        </p>
-
-        <div className="price">
-
-          <span className="new-price">
-            ₹{product.price}
-          </span>
-
-          <span className="old-price">
-            ₹{Math.round(product.price * 1.2)}
-          </span>
-
-        </div>
-
-        <div className="delivery">
-
-            🚚 Free Delivery
-
-        </div>
-
-        <button>
-
-          <FaShoppingCart />
-
-          Add To Cart
-
+        <button
+          className="wishlist-button"
+          onClick={() => alert("Added to wishlist")}
+        >
+          ♡
         </button>
+
+      </div>
+
+      {/* Details */}
+
+      <div className="product-details">
+
+        <span className="product-category">
+          {product.category || "General"}
+        </span>
+
+        <h3 className="product-name">
+          {product.name}
+        </h3>
+
+        <div className="product-rating">
+          <span>★</span>
+          <span>4.5</span>
+          <span className="rating-count">
+            (120)
+          </span>
+        </div>
+
+        <div className="product-bottom">
+
+          <strong className="product-price">
+            ₹{Number(product.price || 0).toLocaleString("en-IN")}
+          </strong>
+
+          <button
+            className="add-cart-button"
+            onClick={() => alert(`${product.name} added to cart`)}
+          >
+            Add +
+          </button>
+
+        </div>
 
       </div>
 

@@ -1,69 +1,92 @@
-import { useEffect, useState } from "react";
-import ProductCard from "../Product/ProductCard";
+import React, { useEffect, useState } from "react";
 import { getFeaturedProducts } from "../../services/productService";
+import ProductCard from "../Product/ProductCard";
 import "./FeaturedProducts.css";
 
-function FeaturedProducts() {
+const FeaturedProducts = () => {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    const [products, setProducts] = useState([]);
-    const [page, setPage] = useState(0);
-    const [totalPages, setTotalPages] = useState(0);
+  useEffect(() => {
+    loadFeaturedProducts();
+  }, []);
 
-    useEffect(() => {
-        loadProducts();
-    }, [page]);
+  const loadFeaturedProducts = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-    const loadProducts = async () => {
-        try {
-            const response = await getFeaturedProducts(page, 8);
+      const data = await getFeaturedProducts(0, 8);
 
-            setProducts(response.data.content);
-            setTotalPages(response.data.totalPages);
-        } catch (error) {
-            console.log(error);
-        }
-    };
+      // Spring Page response contains content
+      setProducts(data?.content || []);
+    } catch (err) {
+      console.error("Failed to load featured products:", err);
+      setError("Unable to load featured products.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  if (loading) {
     return (
-        <section className="featured">
+      <section className="featured-products">
+        <div className="section-heading">
+          <h2>Featured Products</h2>
+          <p>Loading products...</p>
+        </div>
 
-            <h2>Featured Products</h2>
-
-            <div className="product-grid">
-
-                {products.map((product) => (
-                    <ProductCard
-                        key={product.id}
-                        product={product}
-                    />
-                ))}
-
+        <div className="products-grid">
+          {[1, 2, 3, 4].map((item) => (
+            <div className="product-loading" key={item}>
+              Loading...
             </div>
-
-            <div className="pagination">
-
-                <button
-                    disabled={page === 0}
-                    onClick={() => setPage(page - 1)}
-                >
-                    ← Previous
-                </button>
-
-                <span className="page-info">
-                    Page {page + 1} of {totalPages}
-                </span>
-
-                <button
-                    disabled={page === totalPages - 1}
-                    onClick={() => setPage(page + 1)}
-                >
-                    Next →
-                </button>
-
-            </div>
-
-        </section>
+          ))}
+        </div>
+      </section>
     );
-}
+  }
+
+  if (error) {
+    return (
+      <section className="featured-products">
+        <div className="section-heading">
+          <h2>Featured Products</h2>
+          <p className="product-error">{error}</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (products.length === 0) {
+    return (
+      <section className="featured-products">
+        <div className="section-heading">
+          <h2>Featured Products</h2>
+          <p>No products available.</p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="featured-products">
+      <div className="section-heading">
+        <h2>Featured Products</h2>
+        <p>Explore our most popular products</p>
+      </div>
+
+      <div className="products-grid">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+          />
+        ))}
+      </div>
+    </section>
+  );
+};
 
 export default FeaturedProducts;

@@ -1,0 +1,280 @@
+.user-page {
+    min-height: calc(100vh - 82px);
+
+    background: #f5f7fb;
+
+    padding: 40px 70px;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.user-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    max-width: 1100px;
+
+    margin: 0 auto 30px;
+}
+
+.user-avatar {
+
+    width: 80px;
+
+    height: 80px;
+
+    border-radius: 50%;
+
+    background: #2864e8;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 38px;
+
+    box-shadow: 0 5px 15px rgba(40, 100, 232, 0.25);
+}
+
+.user-header h1 {
+
+    margin: 0;
+
+    font-size: 32px;
+
+    color: #222;
+}
+
+.user-header p {
+
+    margin-top: 7px;
+
+    color: #777;
+
+    font-size: 16px;
+}
+
+
+/* ============================= */
+/* MAIN CONTAINER */
+/* ============================= */
+
+.user-container {
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+}
+
+
+/* ============================= */
+/* CARDS */
+/* ============================= */
+
+.profile-card,
+.account-card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 30px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.profile-card h2,
+.account-card h2 {
+
+    margin-top: 0;
+
+    margin-bottom: 25px;
+
+    color: #222;
+}
+
+
+/* ============================= */
+/* PROFILE */
+/* ============================= */
+
+.profile-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.profile-row:last-child {
+
+    border-bottom: none;
+}
+
+.profile-label {
+
+    color: #777;
+
+    font-size: 15px;
+}
+
+.profile-value {
+
+    color: #222;
+
+    font-weight: 600;
+
+    max-width: 60%;
+
+    text-align: right;
+
+    word-break: break-word;
+}
+
+
+/* ============================= */
+/* ACCOUNT OPTIONS */
+/* ============================= */
+
+.account-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px 5px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    text-decoration: none;
+
+    color: #222;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.account-option:last-child {
+
+    border-bottom: none;
+}
+
+.account-option:hover {
+
+    transform: translateX(5px);
+
+    color: #2864e8;
+}
+
+.account-option > div {
+
+    flex: 1;
+}
+
+.account-option strong {
+
+    display: block;
+
+    font-size: 16px;
+}
+
+.account-option p {
+
+    margin: 4px 0 0;
+
+    color: #888;
+
+    font-size: 13px;
+}
+
+.account-option > span {
+
+    font-size: 20px;
+
+    color: #999;
+}
+
+
+/* ============================= */
+/* LOADING */
+/* ============================= */
+
+.user-loading {
+
+    min-height: 70vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.user-loading h2 {
+
+    color: #333;
+}
+
+.user-loading a {
+
+    color: #2864e8;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 800px) {
+
+    .user-page {
+
+        padding: 30px 20px;
+    }
+
+    .user-container {
+
+        grid-template-columns: 1fr;
+    }
+
+    .user-header h1 {
+
+        font-size: 25px;
+    }
+
+}
