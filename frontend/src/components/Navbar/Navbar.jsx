@@ -1,99 +1,318 @@
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 import "./Navbar.css";
 
 function Navbar() {
   const navigate = useNavigate();
 
-  const [search, setSearch] = useState("");
+  const [user, setUser] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleSearch = (e) => {
-    e.preventDefault();
+  const checkLogin = () => {
+    const token = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
 
-    if (!search.trim()) {
-      return;
+    if (token && storedUser) {
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch (error) {
+        console.error("Invalid user data");
+        setUser(null);
+      }
+    } else {
+      setUser(null);
     }
+  };
 
-    console.log("Searching for:", search);
+  useEffect(() => {
+    checkLogin();
 
-    // Search functionality will be connected to backend later.
+    window.addEventListener("storage", checkLogin);
+
+    return () => {
+      window.removeEventListener("storage", checkLogin);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setUser(null);
+    setMenuOpen(false);
+
+    navigate("/");
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
   };
 
   return (
     <header className="navbar">
+
       <div className="navbar-container">
 
-        {/* Logo */}
-        <Link to="/" className="navbar-logo">
-          Shop<span>Ease</span>
+        {/* ================= LOGO ================= */}
+
+        <Link
+          to="/"
+          className="navbar-logo"
+          onClick={closeMenu}
+        >
+          <span className="logo-icon">S</span>
+
+          <span className="logo-text">
+            Shop<span>Ease</span>
+          </span>
         </Link>
 
-        {/* Navigation */}
+
+        {/* ================= DESKTOP NAV ================= */}
+
         <nav className="navbar-links">
-          <Link to="/" className="nav-link active">
+
+          <Link to="/" className="navbar-link">
             Home
           </Link>
 
-          <a href="#products" className="nav-link">
+          <Link to="/products" className="navbar-link">
             Products
-          </a>
+          </Link>
 
-          <a href="#categories" className="nav-link">
+          <a
+            href="/#categories"
+            className="navbar-link"
+          >
             Categories
           </a>
 
-          <a href="#offers" className="nav-link">
+          <a
+            href="/#offers"
+            className="navbar-link"
+          >
             Offers
           </a>
+
         </nav>
 
-        {/* Search */}
-        <form className="navbar-search" onSubmit={handleSearch}>
-          <span className="search-icon">⌕</span>
 
-          <input
-            type="text"
-            placeholder="Search products..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+        {/* ================= RIGHT SIDE ================= */}
 
-          <button type="submit">
-            Search
-          </button>
-        </form>
-
-        {/* Actions */}
         <div className="navbar-actions">
 
+          {/* Search */}
+
           <button
-            className="icon-button"
-            title="Wishlist"
+            className="navbar-icon-button"
+            onClick={() => navigate("/products")}
+            title="Search"
+          >
+            <span>⌕</span>
+          </button>
+
+
+          {/* Wishlist */}
+
+          <button
+            className="navbar-icon-button"
             onClick={() => alert("Wishlist coming soon")}
+            title="Wishlist"
           >
-            ♡
+            <span>♡</span>
           </button>
 
+
+          {/* Cart */}
+
           <button
-            className="icon-button cart-button"
-            title="Cart"
+            className="navbar-icon-button cart-button"
             onClick={() => alert("Cart coming soon")}
+            title="Cart"
           >
-            🛒
-            <span className="cart-count">0</span>
+            <span>🛒</span>
+
+            <span className="cart-badge">
+              0
+            </span>
           </button>
 
-          <button
-            className="login-button"
-            onClick={() => navigate("/login")}
-          >
-            Login
-          </button>
+
+          {/* Divider */}
+
+          <span className="navbar-divider"></span>
+
+
+          {/* ================= USER ================= */}
+
+          {user ? (
+
+            <div className="navbar-user">
+
+              <div className="user-avatar">
+                {user.firstName
+                  ? user.firstName
+                      .charAt(0)
+                      .toUpperCase()
+                  : "U"}
+              </div>
+
+              <div className="user-info">
+
+                <span className="user-greeting">
+                  Hello,
+                </span>
+
+                <span className="user-name">
+                  {user.firstName || "User"}
+                </span>
+
+              </div>
+
+              <button
+                className="logout-button"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+
+            </div>
+
+          ) : (
+
+            <div className="auth-buttons">
+
+              <Link
+                to="/login"
+                className="login-nav-button"
+              >
+                Login
+              </Link>
+
+              <Link
+                to="/register"
+                className="register-nav-button"
+              >
+                Sign Up
+              </Link>
+
+            </div>
+
+          )}
 
         </div>
 
+
+        {/* ================= MOBILE BUTTON ================= */}
+
+        <button
+          className="mobile-menu-button"
+          onClick={() =>
+            setMenuOpen(!menuOpen)
+          }
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? "×" : "☰"}
+        </button>
+
       </div>
+
+
+      {/* ================= MOBILE MENU ================= */}
+
+      {menuOpen && (
+
+        <div className="mobile-menu">
+
+          <Link
+            to="/"
+            onClick={closeMenu}
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/products"
+            onClick={closeMenu}
+          >
+            Products
+          </Link>
+
+          <a
+            href="/#categories"
+            onClick={closeMenu}
+          >
+            Categories
+          </a>
+
+          <a
+            href="/#offers"
+            onClick={closeMenu}
+          >
+            Offers
+          </a>
+
+
+          <div className="mobile-menu-divider"></div>
+
+
+          {user ? (
+
+            <>
+              <div className="mobile-user">
+
+                <div className="user-avatar">
+                  {user.firstName
+                    ? user.firstName
+                        .charAt(0)
+                        .toUpperCase()
+                    : "U"}
+                </div>
+
+                <div>
+                  <span>Hello,</span>
+                  <strong>
+                    {user.firstName || "User"}
+                  </strong>
+                </div>
+
+              </div>
+
+              <button
+                className="mobile-logout"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </>
+
+          ) : (
+
+            <div className="mobile-auth">
+
+              <Link
+                to="/login"
+                onClick={closeMenu}
+              >
+                Login
+              </Link>
+
+              <Link
+                to="/register"
+                onClick={closeMenu}
+              >
+                Create Account
+              </Link>
+
+            </div>
+
+          )}
+
+        </div>
+
+      )}
+
     </header>
   );
 }

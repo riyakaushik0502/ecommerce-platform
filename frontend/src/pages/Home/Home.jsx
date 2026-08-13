@@ -1,11 +1,11 @@
 
 import { useEffect, useState } from "react";
-
+import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Hero from "../../components/Hero/Hero";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/Product/ProductCard";
-
+import { getFeaturedProducts } from "../../services/productService";
 import "./Home.css";
 
 function Home() {
@@ -112,9 +112,10 @@ function Home() {
                 </p>
               </div>
 
-              <button className="view-all-button">
-                View All →
-              </button>
+             
+             <Link to="/products" className="view-all-button">
+                  View All →
+             </Link>
             </div>
 
             {/* Loading */}

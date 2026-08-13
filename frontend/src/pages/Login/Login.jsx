@@ -1,158 +1,260 @@
-import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
 import "./Login.css";
 
 function Login() {
-
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
-    console.log({
-      email,
-      password,
-    });
+  // Handle input
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
-    /*
-      Backend authentication will be connected here.
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
 
-      Example:
+    // Clear messages while typing
+    setError("");
+    setSuccess("");
+  };
 
-      POST http://localhost:8080/api/auth/login
-    */
+  // Login
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-    alert("Login API will be connected next.");
+    setError("");
+    setSuccess("");
 
+    // Validation
+    if (!formData.email.trim()) {
+      setError("Please enter your email.");
+      return;
+    }
+
+    if (!formData.password) {
+      setError("Please enter your password.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        "http://localhost:8082/users/login",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            email: formData.email.trim(),
+            password: formData.password,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Invalid email or password."
+        );
+      }
+
+      console.log("Login response:", data);
+
+      // Save JWT
+      localStorage.setItem("token", data.token);
+
+      // Save logged-in user
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          id: data.id,
+          firstName: data.firstName,
+          email: data.email,
+          role: data.role,
+        })
+      );
+
+      setSuccess("Login successful! Redirecting...");
+
+      // Redirect Home
+      setTimeout(() => {
+        navigate("/");
+      }, 800);
+
+    } catch (error) {
+      console.error("Login error:", error);
+
+      setError(
+        error.message ||
+          "Unable to login. Please try again."
+      );
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Close button
+  const handleClose = () => {
     navigate("/");
   };
 
   return (
-    <div className="auth-page">
+    <div className="login-page">
 
-      <div className="auth-container">
+      <div className="login-card">
 
-        <div className="auth-left">
+        {/* Close Button */}
 
-          <Link to="/" className="auth-logo">
-            Shop<span>Ease</span>
-          </Link>
+        <button
+          type="button"
+          className="close-button"
+          onClick={handleClose}
+          aria-label="Close login"
+        >
+          ×
+        </button>
 
-          <div className="auth-left-content">
 
-            <h1>
-              Welcome
-              <br />
-              Back!
-            </h1>
+        {/* Header */}
 
-            <p>
-              Login to continue shopping and
-              discover amazing products.
-            </p>
+        <div className="login-header">
 
+          <div className="login-logo">
+            S
           </div>
+
+          <h1>
+            Welcome Back
+          </h1>
+
+          <p>
+            Login to your ShopEase account
+          </p>
 
         </div>
 
-        <div className="auth-right">
 
-          <div className="auth-form-container">
+        {/* Form */}
 
-            <h2>
-              Login to your account
-            </h2>
+        <form
+          className="login-form"
+          onSubmit={handleSubmit}
+        >
 
-            <p className="auth-subtitle">
-              Enter your details below.
-            </p>
+          {/* Email */}
 
-            <form onSubmit={handleSubmit}>
+          <div className="form-group">
 
-              <div className="form-group">
+            <label htmlFor="email">
+              Email Address
+            </label>
 
-                <label>
-                  Email Address
-                </label>
-
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) =>
-                    setEmail(e.target.value)
-                  }
-                  required
-                />
-
-              </div>
-
-              <div className="form-group">
-
-                <label>
-                  Password
-                </label>
-
-                <input
-                  type="password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) =>
-                    setPassword(e.target.value)
-                  }
-                  required
-                />
-
-              </div>
-
-              <div className="form-options">
-
-                <label className="remember-me">
-
-                  <input type="checkbox" />
-
-                  <span>
-                    Remember me
-                  </span>
-
-                </label>
-
-                <button
-                  type="button"
-                  className="forgot-button"
-                  onClick={() =>
-                    alert("Password reset coming soon")
-                  }
-                >
-                  Forgot Password?
-                </button>
-
-              </div>
-
-              <button
-                type="submit"
-                className="auth-button"
-              >
-                Login
-              </button>
-
-            </form>
-
-            <p className="auth-footer">
-
-              Don't have an account?
-
-              <Link to="/register">
-                Create Account
-              </Link>
-
-            </p>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+              autoComplete="email"
+            />
 
           </div>
+
+
+          {/* Password */}
+
+          <div className="form-group">
+
+            <label htmlFor="password">
+              Password
+            </label>
+
+            <input
+              id="password"
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleChange}
+              autoComplete="current-password"
+            />
+
+          </div>
+
+
+          {/* Error */}
+
+          {error && (
+
+            <div className="form-message error-message">
+              ⚠️ {error}
+            </div>
+
+          )}
+
+
+          {/* Success */}
+
+          {success && (
+
+            <div className="form-message success-message">
+              ✓ {success}
+            </div>
+
+          )}
+
+
+          {/* Login Button */}
+
+          <button
+            type="submit"
+            className="login-button"
+            disabled={loading}
+          >
+
+            {loading ? (
+              <>
+                <span className="button-spinner"></span>
+                Logging in...
+              </>
+            ) : (
+              "Login"
+            )}
+
+          </button>
+
+        </form>
+
+
+        {/* Register */}
+
+        <div className="login-footer">
+
+          <span>
+            Don't have an account?
+          </span>
+
+          <Link to="/register">
+            Create Account
+          </Link>
 
         </div>
 

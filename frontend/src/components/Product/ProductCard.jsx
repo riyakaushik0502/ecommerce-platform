@@ -1,70 +1,60 @@
+import { useNavigate } from "react-router-dom";
 import "./ProductCard.css";
 
 function ProductCard({ product }) {
+  const navigate = useNavigate();
 
-  if (!product) {
-    return null;
-  }
+  const handleClick = () => {
+    navigate(`/products/${product.id}`);
+  };
 
   return (
-    <div className="product-card">
+    <div className="product-card" onClick={handleClick}>
 
-      {/* Image */}
-
+      {/* Product Image */}
       <div className="product-image-container">
+        <img
+          src={product.imageUrl}
+          alt={product.name}
+          className="product-image"
+          onError={(event) => {
+            event.currentTarget.src =
+              "https://dummyjson.com/image/400x400?text=Product";
+          }}
+        />
 
-        {product.imageUrl ? (
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            className="product-image"
-          />
-        ) : (
-          <div className="product-placeholder">
-            🛍️
-          </div>
+        {/* Category */}
+        {product.category && (
+          <span className="product-category">
+            {product.category}
+          </span>
         )}
-
-        <button
-          className="wishlist-button"
-          onClick={() => alert("Added to wishlist")}
-        >
-          ♡
-        </button>
-
       </div>
 
-      {/* Details */}
-
-      <div className="product-details">
-
-        <span className="product-category">
-          {product.category || "General"}
-        </span>
+      {/* Product Information */}
+      <div className="product-info">
 
         <h3 className="product-name">
           {product.name}
         </h3>
 
-        <div className="product-rating">
-          <span>★</span>
-          <span>4.5</span>
-          <span className="rating-count">
-            (120)
-          </span>
-        </div>
+        <p className="product-description">
+          {product.description}
+        </p>
 
         <div className="product-bottom">
 
-          <strong className="product-price">
-            ₹{Number(product.price || 0).toLocaleString("en-IN")}
-          </strong>
+          <div className="product-price">
+            ₹{Number(product.price).toLocaleString("en-IN")}
+          </div>
 
           <button
             className="add-cart-button"
-            onClick={() => alert(`${product.name} added to cart`)}
+            onClick={(event) => {
+              event.stopPropagation();
+            }}
           >
-            Add +
+            Add to Cart
           </button>
 
         </div>
