@@ -319,6 +319,12 @@
   opacity: 0.9;
 }
 
+.view-all-button {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 /* Responsive */
 
 @media (max-width: 1100px) {

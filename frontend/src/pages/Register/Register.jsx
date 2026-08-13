@@ -1,5 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
 import "./Register.css";
 
@@ -8,179 +8,409 @@ function Register() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
-    confirmPassword: "",
+    phone: "",
+    gender: "",
   });
 
-  const handleChange = (e) => {
+  const [loading, setLoading] = useState(false);
 
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const [error, setError] = useState("");
 
+  const [success, setSuccess] = useState("");
+
+
+  // Handle input
+
+  const handleChange = (event) => {
+
+    const { name, value } = event.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    setError("");
+    setSuccess("");
   };
 
-  const handleSubmit = async (e) => {
 
-    e.preventDefault();
+  // Register
 
-    if (
-      formData.password !==
-      formData.confirmPassword
-    ) {
-      alert("Passwords do not match");
+  const handleSubmit = async (event) => {
+
+    event.preventDefault();
+
+    setError("");
+    setSuccess("");
+
+
+    // Validation
+
+    if (!formData.firstName.trim()) {
+      setError("Please enter your first name.");
       return;
     }
 
-    console.log(formData);
+    if (!formData.lastName.trim()) {
+      setError("Please enter your last name.");
+      return;
+    }
 
-    /*
-      Backend registration will be connected here.
+    if (!formData.email.trim()) {
+      setError("Please enter your email.");
+      return;
+    }
 
-      Example:
+    if (!formData.password) {
+      setError("Please enter a password.");
+      return;
+    }
 
-      POST http://localhost:8080/api/auth/register
-    */
+    if (formData.password.length < 6) {
+      setError(
+        "Password must be at least 6 characters."
+      );
+      return;
+    }
 
-    alert("Registration API will be connected next.");
 
-    navigate("/login");
+    setLoading(true);
+
+
+    try {
+
+      const response = await fetch(
+        "http://localhost:8082/users/register",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            firstName: formData.firstName.trim(),
+            lastName: formData.lastName.trim(),
+            email: formData.email.trim(),
+            password: formData.password,
+            phone: formData.phone.trim(),
+            gender: formData.gender,
+            role: "USER",
+            active: true,
+          }),
+        }
+      );
+
+
+      const data = await response.json();
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          data.message ||
+          "Registration failed. Please try again."
+        );
+
+      }
+
+
+      console.log("Registration response:", data);
+
+
+      setSuccess(
+        "Account created successfully! Redirecting to login..."
+      );
+
+
+      // Go to login
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1200);
+
+
+    } catch (error) {
+
+      console.error(
+        "Registration error:",
+        error
+      );
+
+      setError(
+        error.message ||
+        "Unable to create account."
+      );
+
+    } finally {
+
+      setLoading(false);
+
+    }
   };
 
+
+  // Close
+
+  const handleClose = () => {
+    navigate("/");
+  };
+
+
   return (
+
     <div className="register-page">
 
-      <div className="register-container">
+      <div className="register-card">
+
+
+        {/* Close Button */}
+
+        <button
+          type="button"
+          className="close-button"
+          onClick={handleClose}
+          aria-label="Close registration"
+        >
+          ×
+        </button>
+
+
+        {/* Header */}
 
         <div className="register-header">
 
-          <Link to="/" className="register-logo">
-            Shop<span>Ease</span>
-          </Link>
+          <div className="register-logo">
+            S
+          </div>
 
           <h1>
-            Create your account
+            Create Account
           </h1>
 
           <p>
-            Join ShopEase and start shopping today.
+            Join ShopEase and start shopping
           </p>
 
         </div>
+
+
+        {/* Form */}
 
         <form
           className="register-form"
           onSubmit={handleSubmit}
         >
 
-          <div className="register-form-row">
 
-            <div className="register-group">
+          {/* Name */}
 
-              <label>
-                Full Name
+          <div className="form-row">
+
+            <div className="form-group">
+
+              <label htmlFor="firstName">
+                First Name
               </label>
 
               <input
+                id="firstName"
                 type="text"
-                name="name"
-                placeholder="Enter your name"
-                value={formData.name}
+                name="firstName"
+                placeholder="First name"
+                value={formData.firstName}
                 onChange={handleChange}
-                required
               />
 
             </div>
 
-            <div className="register-group">
 
-              <label>
-                Email Address
+            <div className="form-group">
+
+              <label htmlFor="lastName">
+                Last Name
               </label>
 
               <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                value={formData.email}
+                id="lastName"
+                type="text"
+                name="lastName"
+                placeholder="Last name"
+                value={formData.lastName}
                 onChange={handleChange}
-                required
               />
 
             </div>
 
           </div>
 
-          <div className="register-group">
 
-            <label>
+          {/* Email */}
+
+          <div className="form-group">
+
+            <label htmlFor="email">
+              Email Address
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+              autoComplete="email"
+            />
+
+          </div>
+
+
+          {/* Password */}
+
+          <div className="form-group">
+
+            <label htmlFor="password">
               Password
             </label>
 
             <input
+              id="password"
               type="password"
               name="password"
               placeholder="Create a password"
               value={formData.password}
               onChange={handleChange}
-              required
-              minLength="6"
+              autoComplete="new-password"
             />
 
           </div>
 
-          <div className="register-group">
 
-            <label>
-              Confirm Password
+          {/* Phone */}
+
+          <div className="form-group">
+
+            <label htmlFor="phone">
+              Phone Number
+              <span className="optional">
+                Optional
+              </span>
             </label>
 
             <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Confirm your password"
-              value={formData.confirmPassword}
+              id="phone"
+              type="tel"
+              name="phone"
+              placeholder="Enter phone number"
+              value={formData.phone}
               onChange={handleChange}
-              required
-              minLength="6"
             />
 
           </div>
 
-          <label className="terms">
 
-            <input
-              type="checkbox"
-              required
-            />
+          {/* Gender */}
 
-            <span>
-              I agree to the Terms and Conditions
-            </span>
+          <div className="form-group">
 
-          </label>
+            <label htmlFor="gender">
+              Gender
+              <span className="optional">
+                Optional
+              </span>
+            </label>
+
+            <select
+              id="gender"
+              name="gender"
+              value={formData.gender}
+              onChange={handleChange}
+            >
+
+              <option value="">
+                Select gender
+              </option>
+
+              <option value="Male">
+                Male
+              </option>
+
+              <option value="Female">
+                Female
+              </option>
+
+              <option value="Other">
+                Other
+              </option>
+
+            </select>
+
+          </div>
+
+
+          {/* Error */}
+
+          {error && (
+
+            <div className="form-message error-message">
+              ⚠️ {error}
+            </div>
+
+          )}
+
+
+          {/* Success */}
+
+          {success && (
+
+            <div className="form-message success-message">
+              ✓ {success}
+            </div>
+
+          )}
+
+
+          {/* Register Button */}
 
           <button
             type="submit"
             className="register-button"
+            disabled={loading}
           >
-            Create Account
+
+            {loading ? (
+              <>
+                <span className="button-spinner"></span>
+                Creating Account...
+              </>
+            ) : (
+              "Create Account"
+            )}
+
           </button>
 
         </form>
 
-        <p className="register-footer">
 
-          Already have an account?
+        {/* Footer */}
+
+        <div className="register-footer">
+
+          <span>
+            Already have an account?
+          </span>
 
           <Link to="/login">
             Login
           </Link>
 
-        </p>
+        </div>
 
       </div>
 

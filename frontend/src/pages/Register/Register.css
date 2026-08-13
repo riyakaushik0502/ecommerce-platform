@@ -1,210 +1,444 @@
+/* ========================================
+   REGISTER PAGE
+======================================== */
+
 .register-page {
   min-height: 100vh;
 
-  background:
-    linear-gradient(
-      135deg,
-      #eff6ff,
-      #f8fafc
-    );
-
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   padding: 40px 20px;
+
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      #fff7ed 0%,
+      transparent 35%
+    ),
+    #f8fafc;
 }
 
-.register-container {
+
+/* ========================================
+   REGISTER CARD
+======================================== */
+
+.register-card {
+  position: relative;
+
   width: 100%;
+  max-width: 520px;
 
-  max-width: 700px;
+  padding: 40px;
 
-  background: white;
+  box-sizing: border-box;
 
-  padding: 50px;
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
 
   border-radius: 18px;
 
   box-shadow:
-    0 25px 60px rgba(15, 23, 42, 0.1);
+    0 20px 50px rgba(17, 24, 39, 0.08);
 }
 
-/* Header */
+
+/* ========================================
+   CLOSE BUTTON
+======================================== */
+
+.close-button {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #f3f4f6;
+
+  color: #6b7280;
+
+  font-size: 24px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.close-button:hover {
+  background: #111827;
+
+  color: #ffffff;
+
+  transform: rotate(90deg);
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
 
 .register-header {
   text-align: center;
 
-  margin-bottom: 35px;
+  margin-bottom: 28px;
 }
 
-.register-logo {
-  display: inline-block;
 
-  font-size: 25px;
+.register-logo {
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #111827;
+
+  color: #f59e0b;
+
+  font-size: 24px;
+
+  font-weight: 900;
+}
+
+
+.register-header h1 {
+  margin: 0 0 8px;
+
+  color: #111827;
+
+  font-size: 30px;
 
   font-weight: 800;
 
-  color: #0f172a;
-
-  margin-bottom: 35px;
+  letter-spacing: -0.5px;
 }
 
-.register-logo span {
-  color: #2563eb;
-}
-
-.register-header h1 {
-  font-size: 32px;
-
-  color: #0f172a;
-
-  margin-bottom: 8px;
-}
 
 .register-header p {
-  color: #64748b;
+  margin: 0;
+
+  color: #6b7280;
 
   font-size: 14px;
 }
 
-/* Form */
+
+/* ========================================
+   FORM
+======================================== */
 
 .register-form {
   display: flex;
 
   flex-direction: column;
 
-  gap: 20px;
+  gap: 17px;
 }
 
-.register-form-row {
+
+/* ========================================
+   FORM ROW
+======================================== */
+
+.form-row {
   display: grid;
 
-  grid-template-columns:
-    1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 
-  gap: 18px;
+  gap: 14px;
 }
 
-.register-group {
+
+/* ========================================
+   FORM GROUP
+======================================== */
+
+.form-group {
   display: flex;
 
   flex-direction: column;
 
-  gap: 8px;
+  gap: 7px;
 }
 
-.register-group label {
-  color: #334155;
 
-  font-size: 14px;
-
-  font-weight: 600;
-}
-
-.register-group input {
-  width: 100%;
-
-  height: 46px;
-
-  border: 1px solid #cbd5e1;
-
-  border-radius: 7px;
-
-  outline: none;
-
-  padding: 0 13px;
-
-  font-size: 14px;
-
-  transition: all 0.2s ease;
-}
-
-.register-group input:focus {
-  border-color: #2563eb;
-
-  box-shadow:
-    0 0 0 3px #dbeafe;
-}
-
-/* Terms */
-
-.terms {
+.form-group label {
   display: flex;
 
   align-items: center;
 
-  gap: 8px;
+  gap: 7px;
 
-  color: #64748b;
+  color: #374151;
 
   font-size: 13px;
+
+  font-weight: 700;
 }
 
-.terms input {
-  accent-color: #2563eb;
+
+.optional {
+  color: #9ca3af;
+
+  font-size: 10px;
+
+  font-weight: 500;
 }
 
-/* Button */
+
+.form-group input,
+.form-group select {
+  width: 100%;
+
+  height: 45px;
+
+  padding: 0 13px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #111827;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #f59e0b;
+
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+
+.form-group select {
+  cursor: pointer;
+}
+
+
+/* ========================================
+   MESSAGE
+======================================== */
+
+.form-message {
+  padding: 11px 13px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+}
+
+
+.error-message {
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+
+  color: #b91c1c;
+}
+
+
+.success-message {
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+
+  color: #15803d;
+}
+
+
+/* ========================================
+   REGISTER BUTTON
+======================================== */
 
 .register-button {
   width: 100%;
 
   height: 48px;
 
+  margin-top: 3px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
   border: none;
 
-  border-radius: 7px;
+  border-radius: 9px;
 
-  background: #2563eb;
+  background: #111827;
 
-  color: white;
+  color: #ffffff;
 
-  font-size: 15px;
-
-  font-weight: 700;
-
-  transition: background 0.2s ease;
-}
-
-.register-button:hover {
-  background: #1d4ed8;
-}
-
-/* Footer */
-
-.register-footer {
-  text-align: center;
-
-  color: #64748b;
+  font-family: inherit;
 
   font-size: 14px;
 
-  margin-top: 25px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
+
+.register-button:hover:not(:disabled) {
+  background: #374151;
+
+  transform: translateY(-1px);
+}
+
+
+.register-button:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   SPINNER
+======================================== */
+
+.button-spinner {
+  width: 16px;
+  height: 16px;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: register-spin 0.7s linear infinite;
+}
+
+
+@keyframes register-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.register-footer {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: 22px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #f3f4f6;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+
 .register-footer a {
-  color: #2563eb;
+  color: #d97706;
 
   font-weight: 700;
 
-  margin-left: 5px;
+  text-decoration: none;
 }
 
-/* Responsive */
 
-@media (max-width: 600px) {
-  .register-container {
-    padding: 35px 22px;
+.register-footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 550px) {
+
+  .register-page {
+    padding: 25px 15px;
   }
 
-  .register-form-row {
-    grid-template-columns: 1fr;
+
+  .register-card {
+    padding: 38px 23px 27px;
+
+    border-radius: 15px;
   }
+
 
   .register-header h1 {
-    font-size: 27px;
+    font-size: 26px;
   }
+
+
+  .form-row {
+    grid-template-columns: 1fr;
+
+    gap: 17px;
+  }
+
 }
